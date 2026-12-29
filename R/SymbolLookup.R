@@ -16,6 +16,9 @@ setSymbolLookup <- function(...)
       all.symbols[[each.symbol]] <- new.symbols[[each.symbol]]
     }
   }
+  if(length(all.symbols) == 0L) {
+    all.symbols <- NULL
+  }
   options(getSymbols.sources=all.symbols)
 }
 

@@ -1,5 +1,15 @@
 library(quantmod)
 
+# Removing the last lookup should restore the initial state (issue #143).
+old <- options(getSymbols.sources = NULL)
+setSymbolLookup(AAPL = "yahoo", DGS10 = "FRED")
+setSymbolLookup(AAPL = NULL)
+expect_identical(getSymbolLookup(), list(DGS10 = list(src = "FRED")))
+setSymbolLookup(DGS10 = NULL)
+expect_identical(getSymbolLookup(), NULL)
+expect_identical(getOption("getSymbols.sources"), NULL)
+options(old)
+
 # Tests for getSymbols
 test.web.endpoints <- Sys.getenv("QUANTMOD_TEST_WEB_ENDPOINTS")
 
